@@ -25,8 +25,11 @@ To release a version, say 4.1.2:
 
 ## Unreleased
 
+## 4.1.10 - 2026-12-17
+
 ### Changed
 
+- Program and installer are version 4.1.10.
 - Sample Loading: an animal identifier is confirmed by pressing Enter in the field or the new Continue button. Leaving
   the field (touching something else on the screen) no longer confirms it and starts the dispense.
 
