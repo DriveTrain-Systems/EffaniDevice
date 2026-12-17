@@ -100,10 +100,13 @@ namespace Effani.Device.UI
 			}
 		}
 
-        private void AnimalIdTextEdit_Validate(object sender, ValidationEventArgs e)
+        /// <summary>Enter in the animal identifier field confirms the identifier, as the Continue button does.</summary>
+        private void AnimalIdTextEdit_PreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
         {
-			if (ViewModel != null && !String.IsNullOrWhiteSpace((string)e.Value))
-				ViewModel.InjectSample();
+			if (e.Key != System.Windows.Input.Key.Enter || e.IsRepeat || ViewModel is null)
+				return;
+			e.Handled = true;
+			ViewModel.PrepareSample();
         }
         private void MediaElement_MediaEnded(object sender, RoutedEventArgs e)
         {

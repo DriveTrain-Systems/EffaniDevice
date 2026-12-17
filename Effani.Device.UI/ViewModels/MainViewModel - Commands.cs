@@ -97,6 +97,19 @@ namespace Effani.Device.UI
 			job.Commands.Add(new NotifyComplete((command) => { NotifyFluidPrimingComplete(); }, "Notify fluid priming complete.", _device));
 			_processEngine.QueueJob(job);
 		}
+		/// <summary>
+		/// The operator has entered the current well's animal identifier and confirmed it (Enter in the field, or Continue):
+		/// dispense the well's basal media and bring it to the loading position.
+		/// </summary>
+		[Command]
+		public void PrepareSample()
+		{
+			if (CanPrepareSample())
+				InjectSample();
+		}
+		public bool CanPrepareSample() =>
+			StandardsComplete && CurrentLoadingSample is not null && !String.IsNullOrWhiteSpace(CurrentLoadingSample.AnimalId)
+			&& !_preparingToLoadSample && !PreparedToLoadSample;
 		[Command]
 		public void ShowTools()
 		{

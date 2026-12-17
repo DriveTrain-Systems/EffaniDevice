@@ -233,6 +233,10 @@ namespace Effani.Device.UI
 		}
         public void InjectSample()
         {
+            // A well that is being prepared, or is ready and waiting for its sample, must not be given its basal media again.
+            if (_preparingToLoadSample || _preparedToLoadSample || CurrentLoadingSample is null)
+                return;
+
             _processEngine.HoldQueueForHighPriorityJob = true;
             PreparingToLoadSample = true;
 

@@ -144,9 +144,17 @@
                                     <dxe:TextEdit NullText="Animal identifier" IsVisibleChanged="GetFocus"
                                                   IsEnabledChanged="GetFocus"
                                                   IsEnabled="{Binding StandardsComplete}"
-                                                  Text="{Binding CurrentLoadingSample.AnimalId, UpdateSourceTrigger=PropertyChanged}" 
-                                                  ValidateOnTextInput="False" 
-                                                  ValidateOnEnterKeyPressed="True" Validate="AnimalIdTextEdit_Validate"/>
+                                                  Text="{Binding CurrentLoadingSample.AnimalId, UpdateSourceTrigger=PropertyChanged}"
+                                                  PreviewKeyDown="AnimalIdTextEdit_PreviewKeyDown"/>
+                                    <!-- the identifier is confirmed by Enter in the field or by this button, and by nothing else -->
+                                    <dx:SimpleButton Margin="0,20,0,0" HorizontalAlignment="Stretch" Command="{Binding PrepareSampleCommand}">
+                                        <dx:SimpleButton.Content>
+                                            <StackPanel>
+                                                <TextBlock FontSize="30" TextAlignment="Center" VerticalAlignment="Center">Continue</TextBlock>
+                                                <TextBlock TextAlignment="Center" VerticalAlignment="Center" Text="Press here when the animal identifier is entered."/>
+                                            </StackPanel>
+                                        </dx:SimpleButton.Content>
+                                    </dx:SimpleButton>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" Margin="0,10,0,0" Visibility="{DXBinding 'PreparedToLoadSample | PreparingToLoadSample ? $Visibility.Visible : $Visibility.Collapsed'}">
                                     <StackPanel Margin="0,20,0,0">

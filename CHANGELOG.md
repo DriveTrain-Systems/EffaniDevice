@@ -25,6 +25,16 @@ To release a version, say 4.1.2:
 
 ## Unreleased
 
+### Changed
+
+- Sample Loading: an animal identifier is confirmed by pressing Enter in the field or the new Continue button. Leaving
+  the field (touching something else on the screen) no longer confirms it and starts the dispense.
+
+### Fixed
+
+- Entering an animal identifier could dispense basal media into the same well twice, because the entry was sometimes
+  taken twice. A well that is being prepared, or is waiting for its sample, is now only prepared once.
+
 ## 4.1.9 - 2026-11-18
 
 ### Changed
