@@ -6,20 +6,25 @@ commit as the change. When a version is released, the Unreleased entries move un
 Entries are grouped as **Added** (new things), **Changed** (things that work differently), **Fixed** (faults put right) and
 **Removed**.
 
-To release a version, say 4.1.2:
+To release a version, say 4.1.2. Work is done on `develop`; a release is always merged to `master`, tagged there and
+built from there.
 
-1. Put a heading `## 4.1.2 - 2026-11-17` (the version, then the date) under "Unreleased" and above its entries, so that
-   Unreleased is left empty.
-2. Commit, and tag that commit `v4.1.2`.
-3. Push the branch and the tag to GitHub: `git push origin develop v4.1.2`. GitHub then drafts a Release called
-   "Effani 4.1.2" with that section as its notes (`.github/workflows/release.yml`). If the tagged version has no section
-   here, no release is drafted and the run fails saying so.
-4. Build `Setup\Effani Installer.aip`, which makes `Effani-Installer-4.1.2.exe` in `Setup\Setup Files` (a folder git
-   ignores). Then build `Setup\EffaniUpdates.aip`
+1. On `develop`, put a heading `## 4.1.2 - 2026-11-17` (the version, then the date) under "Unreleased" and above its
+   entries, so that Unreleased is left empty. Set the version in `Directory.Build.props` and in
+   `Setup\Effani Installer.aip`. Commit.
+2. Merge `develop` into `master` and tag the result: `git checkout master`, `git merge --ff-only develop`,
+   `git tag v4.1.2`. The merge is a fast-forward, so `master` and `develop` are the same commit.
+3. Push both branches and the tag to GitHub: `git push origin master develop v4.1.2`. GitHub then drafts a Release called
+   "Effani 4.1.2" with that section as its notes (`.github/workflows/release.yml`). No release is drafted, and the run
+   fails saying so, if the tagged commit is not on `master` or the tagged version has no section here.
+4. With `master` still checked out at the tag, build the program (Release) and then `Setup\Effani Installer.aip`, which
+   makes `Effani-Installer-4.1.2.exe` in `Setup\Setup Files` (a folder git ignores). Then build `Setup\EffaniUpdates.aip`
    with an entry for 4.1.2 whose URL is
    `https://github.com/DriveTrain-Systems/EffaniDevice/releases/download/v4.1.2/Effani-Installer-4.1.2.exe`.
    It writes the update list to `Setup\EffaniUpdates-SetupFiles\EffaniUpdates.txt`.
-5. On GitHub, open the draft release, attach `Effani-Installer-4.1.2.exe` and the update list named `EffaniUpdates.txt`,
+5. Commit the update list on `master`, bring `develop` level with it (`git checkout develop`,
+   `git merge --ff-only master`) and push both branches.
+6. On GitHub, open the draft release, attach `Effani-Installer-4.1.2.exe` and the update list named `EffaniUpdates.txt`,
    and publish it. Installed copies look for updates in the latest published release, so they see the new version from
    that moment.
 
