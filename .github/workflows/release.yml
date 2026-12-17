@@ -8,7 +8,7 @@
 # To release version 4.1.2:
 #   1. In CHANGELOG.md, move the entries under "Unreleased" to a new heading:  ## 4.1.2 - 2026-11-17
 #   2. Commit, then tag that commit:  git tag v4.1.2
-#   3. Push the branch and the tag to GitHub:  git push github develop v4.1.2
+#   3. Push the branch and the tag to GitHub:  git push origin develop v4.1.2
 #   4. Build "Setup\Effani Installer.aip" (Effani-Installer-4.1.2.exe), then "Setup\EffaniUpdates.aip" with an entry for
 #      4.1.2 whose URL is  https://github.com/DriveTrain-Systems/EffaniDevice/releases/download/v4.1.2/Effani-Installer-4.1.2.exe
 #   5. On GitHub, open the draft release, attach Effani-Installer-4.1.2.exe and the update list named EffaniUpdates.txt,

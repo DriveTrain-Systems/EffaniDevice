@@ -11,7 +11,7 @@ To release a version, say 4.1.2:
 1. Put a heading `## 4.1.2 - 2026-11-17` (the version, then the date) under "Unreleased" and above its entries, so that
    Unreleased is left empty.
 2. Commit, and tag that commit `v4.1.2`.
-3. Push the branch and the tag to GitHub: `git push github develop v4.1.2`. GitHub then drafts a Release called
+3. Push the branch and the tag to GitHub: `git push origin develop v4.1.2`. GitHub then drafts a Release called
    "Effani 4.1.2" with that section as its notes (`.github/workflows/release.yml`). If the tagged version has no section
    here, no release is drafted and the run fails saying so.
 4. Build `Setup\Effani Installer.aip`, which makes `Effani-Installer-4.1.2.exe` in `Setup\Setup Files` (a folder git
