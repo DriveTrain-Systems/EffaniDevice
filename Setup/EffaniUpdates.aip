@@ -126,6 +126,17 @@
     <ROW Section="4.1.9" Key="RegistryKey" Value="HKLM\SOFTWARE\WOW6432Node\DriveTrain Systems\Effani" ValueLocId="-"/>
     <ROW Section="4.1.9" Key="Version" Value="4.1.9.0" ValueLocId="-"/>
     <ROW Section="4.1.9" Key="AutoCloseApplication" Value="[APPDIR]Effani Device.exe" ValueLocId="-"/>
+    <ROW Section="4.1.10" Key="Name" Value="Effani"/>
+    <ROW Section="4.1.10" Key="ProductVersion" Value="4.1.10.0" ValueLocId="-"/>
+    <ROW Section="4.1.10" Key="URL" Value="https://github.com/DriveTrain-Systems/EffaniDevice/releases/download/v4.1.10/Effani-Installer-4.1.10.exe" ValueLocId="-"/>
+    <ROW Section="4.1.10" Key="Size" Value="I:\DriveTrain\Effani\Setup\Setup Files\Effani-Installer-4.1.10.exe" ValueLocId="-"/>
+    <ROW Section="4.1.10" Key="SHA256" Value="I:\DriveTrain\Effani\Setup\Setup Files\Effani-Installer-4.1.10.exe" ValueLocId="-"/>
+    <ROW Section="4.1.10" Key="MD5" Value="I:\DriveTrain\Effani\Setup\Setup Files\Effani-Installer-4.1.10.exe" ValueLocId="-"/>
+    <ROW Section="4.1.10" Key="ServerFileName" Value="Effani-Installer-4.1.10.exe" ValueLocId="-"/>
+    <ROW Section="4.1.10" Key="Flags" Value="Critical" ValueLocId="-"/>
+    <ROW Section="4.1.10" Key="RegistryKey" Value="HKLM\SOFTWARE\WOW6432Node\DriveTrain Systems\Effani" ValueLocId="-"/>
+    <ROW Section="4.1.10" Key="Version" Value="4.1.10.0" ValueLocId="-"/>
+    <ROW Section="4.1.10" Key="AutoCloseApplication" Value="[APPDIR]Effani Device.exe" ValueLocId="-"/>
     <ATTRIBUTE name="OutputFileName" value="EffaniUpdates.txt"/>
   </COMPONENT>
 </DOCUMENT>

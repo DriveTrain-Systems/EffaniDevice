@@ -1,5 +1,18 @@
 ;aiu;
 
+[4.1.10]
+Name = Effani
+ProductVersion = 4.1.10.0
+URL = https://github.com/DriveTrain-Systems/EffaniDevice/releases/download/v4.1.10/Effani-Installer-4.1.10.exe
+Size = 179301827
+SHA256 = 8B8863FCF344B3E771FA47C0E542FB0C14567F28AF017F4D002A32CFDE5A7E19
+MD5 = 4fb5d65a0815e38ae212351579a9d359
+ServerFileName = Effani-Installer-4.1.10.exe
+Flags = Critical
+RegistryKey = HKLM\SOFTWARE\WOW6432Node\DriveTrain Systems\Effani
+Version = 4.1.10.0
+AutoCloseApplication = [APPDIR]Effani Device.exe
+
 [4.1.9]
 Name = Effani
 ProductVersion = 4.1.9.0
