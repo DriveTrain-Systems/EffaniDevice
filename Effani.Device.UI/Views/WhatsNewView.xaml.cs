@@ -44,7 +44,7 @@ namespace Effani.Device.UI
 			InstallButton.IsEnabled = !assayRunning;
 			Caution.Text = assayRunning
 				? "An assay is running. The new version can be installed once the assay has finished."
-				: "Installing downloads the new version, then closes this program and starts its installer.";
+				: "Installing downloads the new version, closes this program, installs it and starts the program again. Windows may ask for permission to make the change.";
 			ShowNotes(notes);
 		}
 		/// <summary>What was chosen; <see cref="WhatsNewChoice.None"/> until a button is pressed.</summary>

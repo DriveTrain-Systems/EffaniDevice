@@ -30,8 +30,13 @@ namespace Effani.Device.UI
 		/// installed.
 		/// </summary>
 		public bool IsBannerVisible => _found != null && _found.LatestVersion != _ignored;
-		/// <summary>The notice, such as "Version 4.1.8 is available.", or empty when there is no update.</summary>
-		public string Message => _found?.LatestVersion is Version version ? $"Version {Format(version)} is available." : "";
+		/// <summary>
+		/// The notice, such as "Version 4.1.8 is available.", or empty when there is no update. It also says so when the last
+		/// attempt to install that version failed.
+		/// </summary>
+		public string Message => _found?.LatestVersion is not Version version ? ""
+			: _failed != null && _failed.Version == Format(version) ? $"Version {Format(version)} is available. The last attempt to install it failed ({Describe(_failed.ExitCode)})."
+			: $"Version {Format(version)} is available.";
 		/// <summary>The version of the running program (major.minor.build).</summary>
 		public static string RunningVersion => Format(RunningAssemblyVersion);
 
@@ -44,6 +49,7 @@ namespace Effani.Device.UI
 			if (_checking)
 				return;
 			_checking = true;
+			ReadLastInstall();
 			try
 			{
 				var result = await _checker.CheckAsync(RunningAssemblyVersion);
@@ -62,7 +68,8 @@ namespace Effani.Device.UI
 		}
 		/// <summary>
 		/// Shows the release notes of the version found, with the choice of installing it or ignoring it. Installing downloads
-		/// the installer, checks it, starts it and closes this program.
+		/// the installer, checks it, and closes this program; the installer then runs without showing its screens and the
+		/// program is started again (<see cref="UpdateInstaller"/>).
 		/// </summary>
 		public void ShowWhatsNew(Window? owner)
 		{
@@ -83,7 +90,8 @@ namespace Effani.Device.UI
 					try
 					{
 						Log.Information("Installing version {Version} from {Installer}", Format(version), dialog.InstallerPath);
-						Process.Start(new ProcessStartInfo(dialog.InstallerPath) { UseShellExecute = true });
+						UpdateInstaller.Start(dialog.InstallerPath, Format(version),
+							Environment.ProcessPath ?? throw new InvalidOperationException("The program's own path is not known."), Environment.ProcessId);
 					}
 					catch (Exception ex)
 					{
@@ -111,6 +119,30 @@ namespace Effani.Device.UI
 				main?.Close();
 		}
 
+		/// <summary>
+		/// Takes up what became of an update this program installed by itself before it was last closed, once: the outcome is
+		/// written to the log, and a failure is kept to be shown with the notice.
+		/// </summary>
+		private void ReadLastInstall()
+		{
+			if (UpdateInstaller.TakeLastResult() is not UpdateInstallResult result)
+				return;
+			if (result.Succeeded)
+			{
+				Log.Information("Version {Version} was installed (installer code {Code}); this is version {Running}", result.Version, result.ExitCode, RunningVersion);
+				return;
+			}
+			Log.Error("Version {Version} could not be installed: {Reason}. The installer's log is {Log}", result.Version, Describe(result.ExitCode), UpdateInstaller.LogPath);
+			_failed = result;
+			RaisePropertyChanged(nameof(Message));
+		}
+		private static string Describe(int exitCode) => exitCode switch
+		{
+			UpdateInstaller.NotStarted => "the installer was not allowed to start",
+			1602 => "the installation was cancelled",
+			1618 => "another installation was in progress",
+			_ => $"installer code {exitCode}",
+		};
 		private void Apply(UpdateCheckResult? found)
 		{
 			_found = found;
@@ -126,6 +158,7 @@ namespace Effani.Device.UI
 		readonly UpdateChecker _checker = new();
 		UpdateCheckResult? _found;
 		Version? _ignored;
+		UpdateInstallResult? _failed;
 		Task<string?>? _notes;
 		Version? _notesVersion;
 		bool _checking;

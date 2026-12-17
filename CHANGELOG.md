@@ -30,6 +30,12 @@ built from there.
 
 ## Unreleased
 
+### Changed
+
+- Install Now installs the new version without showing the installer's screens, and starts the program again when it
+  has finished. Windows may still ask for permission to make the change. If the installation fails, the program starts
+  again unchanged and the update notice says that the last attempt failed.
+
 ## 4.1.10 - 2026-12-17
 
 ### Changed
