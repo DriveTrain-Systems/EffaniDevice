@@ -30,8 +30,11 @@ built from there.
 
 ## Unreleased
 
+## 4.1.11 - 2026-12-18
+
 ### Changed
 
+- Program and installer are version 4.1.11.
 - Install Now installs the new version without showing the installer's screens, and starts the program again when it
   has finished. Windows may still ask for permission to make the change. If the installation fails, the program starts
   again unchanged and the update notice says that the last attempt failed.
