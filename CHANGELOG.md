@@ -30,6 +30,8 @@ built from there.
 
 ## Unreleased
 
+## 4.1.12 - 2026-12-18
+
 ### Added
 
 - Two waste locations, Waste Left and Waste Right, replace the single waste location (EF-1). Each fluid pump is set to
@@ -39,6 +41,7 @@ built from there.
 
 ### Changed
 
+- Program and installer are version 4.1.12.
 - Priming moves the table to each pump's waste location first, so the fluid does not land on it: the first priming
   (after the fluid is loaded, and Prime Fluid in Tools), the priming during an assay and the re-priming after a pump has
   been idle. Prime Fluid in Tools is available once the table is homed as well as the pumps.
