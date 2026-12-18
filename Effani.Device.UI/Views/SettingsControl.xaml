@@ -21,6 +21,10 @@
             <control:PortKind>IoOutput</control:PortKind>
             <control:PortKind>Laser</control:PortKind>
         </x:Array>
+        <x:Array x:Key="WasteSides" Type="{x:Type control:WasteSide}">
+            <control:WasteSide>Left</control:WasteSide>
+            <control:WasteSide>Right</control:WasteSide>
+        </x:Array>
         <x:Array x:Key="SensorPortKinds" Type="{x:Type control:PortKind}">
             <control:PortKind>Temp</control:PortKind>
             <control:PortKind>Input</control:PortKind>
@@ -444,6 +448,40 @@
                             </dxlc:LayoutGroup>
                         </dxlc:LayoutItem>
                         <TextBlock Style="{StaticResource LocationCaution}" Text="{Binding DataContext.LocationCautions[AspirateLocation], RelativeSource={RelativeSource AncestorType={x:Type local:SettingsControl}}}" />
+                    </dxlc:LayoutGroup>
+                    <dxlc:LayoutGroup View="GroupBox" Header="Waste Locations" local:SettingsControl.Note="Where the table moves to before a pump is primed, so that the fluid does not land on it. There is one location for the pumps on the left of the machine and one for those on the right; each pump is set to use one of them." Orientation="Vertical">
+                        <dxlc:LayoutItem LabelPosition="Top" Label="Waste Left" ToolTip="Platform coordinates (mm x mm) the table moves to before a pump set to Left is primed, so that the fluid does not land on it">
+                            <dxlc:LayoutGroup Orientation="Horizontal">
+                                <dxlc:LayoutItem LabelPosition="Left" Label="X">
+                                    <dxe:SpinEdit IsFloatValue="True" Mask="{StaticResource DecimalMask}" Increment="1" local:SettingsControl.Least="0" local:SettingsControl.Most="1000" EditValue="{Binding WasteLeftLocationX, UpdateSourceTrigger=PropertyChanged}" />
+                                </dxlc:LayoutItem>
+                                <dxlc:LayoutItem LabelPosition="Left" Label="Y">
+                                    <dxe:SpinEdit IsFloatValue="True" Mask="{StaticResource DecimalMask}" Increment="1" local:SettingsControl.Least="0" local:SettingsControl.Most="1000" EditValue="{Binding WasteLeftLocationY, UpdateSourceTrigger=PropertyChanged}" />
+                                </dxlc:LayoutItem>
+                            </dxlc:LayoutGroup>
+                        </dxlc:LayoutItem>
+                        <dxlc:LayoutItem LabelPosition="Top" Label="Waste Right" ToolTip="Platform coordinates (mm x mm) the table moves to before a pump set to Right is primed, so that the fluid does not land on it">
+                            <dxlc:LayoutGroup Orientation="Horizontal">
+                                <dxlc:LayoutItem LabelPosition="Left" Label="X">
+                                    <dxe:SpinEdit IsFloatValue="True" Mask="{StaticResource DecimalMask}" Increment="1" local:SettingsControl.Least="0" local:SettingsControl.Most="1000" EditValue="{Binding WasteRightLocationX, UpdateSourceTrigger=PropertyChanged}" />
+                                </dxlc:LayoutItem>
+                                <dxlc:LayoutItem LabelPosition="Left" Label="Y">
+                                    <dxe:SpinEdit IsFloatValue="True" Mask="{StaticResource DecimalMask}" Increment="1" local:SettingsControl.Least="0" local:SettingsControl.Most="1000" EditValue="{Binding WasteRightLocationY, UpdateSourceTrigger=PropertyChanged}" />
+                                </dxlc:LayoutItem>
+                            </dxlc:LayoutGroup>
+                        </dxlc:LayoutItem>
+                        <dxlc:LayoutItem Label="DNA Reagent Waste" ToolTip="Which waste location the table moves to before the DNA Reagent pump is primed">
+                            <dxe:ComboBoxEdit IsTextEditable="False" ItemsSource="{StaticResource WasteSides}" EditValue="{Binding DnaReagentWasteSide, UpdateSourceTrigger=PropertyChanged}" />
+                        </dxlc:LayoutItem>
+                        <dxlc:LayoutItem Label="KOH Waste" ToolTip="Which waste location the table moves to before the KOH pump is primed">
+                            <dxe:ComboBoxEdit IsTextEditable="False" ItemsSource="{StaticResource WasteSides}" EditValue="{Binding KohWasteSide, UpdateSourceTrigger=PropertyChanged}" />
+                        </dxlc:LayoutItem>
+                        <dxlc:LayoutItem Label="NADH Waste" ToolTip="Which waste location the table moves to before the NADH pump is primed">
+                            <dxe:ComboBoxEdit IsTextEditable="False" ItemsSource="{StaticResource WasteSides}" EditValue="{Binding NadhWasteSide, UpdateSourceTrigger=PropertyChanged}" />
+                        </dxlc:LayoutItem>
+                        <dxlc:LayoutItem Label="Basal Waste" ToolTip="Which waste location the table moves to before the Basal pump is primed">
+                            <dxe:ComboBoxEdit IsTextEditable="False" ItemsSource="{StaticResource WasteSides}" EditValue="{Binding BasalWasteSide, UpdateSourceTrigger=PropertyChanged}" />
+                        </dxlc:LayoutItem>
                     </dxlc:LayoutGroup>
                     <dxlc:LayoutGroup View="GroupBox" Header="Tray Carrier Locations" local:SettingsControl.Note="Where the first well of the first tray is on the table, where the table moves to so that trays can be loaded, and where a well is brought to so that its biopsy sample can be loaded. The position of every other well is worked out from the first well." Orientation="Vertical">
                         <dxlc:LayoutItem LabelPosition="Top" Label="First Well Location" ToolTip="Platform coordinates (mm x mm) of the location of the lower left corner of the first sample well">

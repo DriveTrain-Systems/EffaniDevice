@@ -90,10 +90,11 @@ namespace Effani.Device.UI
 		{
 			FluidLoadingComplete = true;
 			var job = new Job("Priming fluid pumps.");
-			job.Commands.Add(new EmitFluid(Axis.DnaReagent, _config.Settings.InitialDnaFluidPrimingVolume, _device));
-			job.Commands.Add(new EmitFluid(Axis.Koh, _config.Settings.InitialKohFluidPrimingVolume, _device));
-			job.Commands.Add(new EmitFluid(Axis.Nadh, _config.Settings.InitialNadhFluidPrimingVolume, _device));
-			job.Commands.Add(new EmitFluid(Axis.Basal, _config.Settings.InitialBasalFluidPrimingVolume, _device));
+			job.Commands.AddRange(PrimingCommands.Prime(_device,
+				(Axis.DnaReagent, _config.Settings.InitialDnaFluidPrimingVolume),
+				(Axis.Koh, _config.Settings.InitialKohFluidPrimingVolume),
+				(Axis.Nadh, _config.Settings.InitialNadhFluidPrimingVolume),
+				(Axis.Basal, _config.Settings.InitialBasalFluidPrimingVolume)));
 			job.Commands.Add(new NotifyComplete((command) => { NotifyFluidPrimingComplete(); }, "Notify fluid priming complete.", _device));
 			_processEngine.QueueJob(job);
 		}

@@ -30,6 +30,20 @@ built from there.
 
 ## Unreleased
 
+### Added
+
+- Two waste locations, Waste Left and Waste Right, replace the single waste location (EF-1). Each fluid pump is set to
+  use one of them: KOH and NADH use Waste Left, DNA reagent and basal media use Waste Right. They are on the Settings
+  screen under Component Locations. Waste Left starts all the way left (X 0) and Waste Right all the way right (the Table
+  X travel), both halfway along the Table Y travel.
+
+### Changed
+
+- Priming moves the table to each pump's waste location first, so the fluid does not land on it: the first priming
+  (after the fluid is loaded, and Prime Fluid in Tools), the priming during an assay and the re-priming after a pump has
+  been idle. Prime Fluid in Tools is available once the table is homed as well as the pumps.
+- Tools has Align For Waste Left and Align For Waste Right in place of Align For Waste.
+
 ## 4.1.11 - 2026-12-18
 
 ### Changed

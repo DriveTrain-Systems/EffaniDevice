@@ -31,9 +31,9 @@ namespace Effani.Device.UI
 			Queue(new TableToTrayLoadingLocation(_device));
 		}
 		[Command]
-		public async Task AlignForWaste()
+		public async Task AlignForWaste(WasteSide side)
 		{
-			Queue(new AlignTableForWaste(_device));
+			Queue(new AlignTableForWaste(side, _device));
 		}
 		[Command]
 		public async Task AlignToFirstWell(object parameter)
@@ -272,10 +272,11 @@ namespace Effani.Device.UI
 		public void PrimeFluid()
 		{
 			var job = new Job("Priming fluid pumps.");
-			job.Commands.Add(new EmitFluid(Axis.DnaReagent, _config.Settings.InitialDnaFluidPrimingVolume, _device));
-			job.Commands.Add(new EmitFluid(Axis.Koh, _config.Settings.InitialKohFluidPrimingVolume, _device));
-			job.Commands.Add(new EmitFluid(Axis.Nadh, _config.Settings.InitialNadhFluidPrimingVolume, _device));
-			job.Commands.Add(new EmitFluid(Axis.Basal, _config.Settings.InitialBasalFluidPrimingVolume, _device));
+			job.Commands.AddRange(PrimingCommands.Prime(_device,
+				(Axis.DnaReagent, _config.Settings.InitialDnaFluidPrimingVolume),
+				(Axis.Koh, _config.Settings.InitialKohFluidPrimingVolume),
+				(Axis.Nadh, _config.Settings.InitialNadhFluidPrimingVolume),
+				(Axis.Basal, _config.Settings.InitialBasalFluidPrimingVolume)));
 			Queue(job);
 		}
 		[Command]

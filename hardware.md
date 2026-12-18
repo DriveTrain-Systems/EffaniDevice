@@ -242,8 +242,8 @@ other sensor; the board answers "Pin ... is not free" to the second.
 - Trays on the carrier: 2 across, 1 up, 87.48 mm from one tray to the next across.
 - First well of the first tray: 0,0. The table position that brings a well to an item is the item's location minus the
   well's offset from the first well.
-- Locations (table X,Y in mm): tray loading 102.67,2.67; tray sterilization 213.33,13.33; waste 0,0; DNA sensor
-  160,256.67; NADH sensor 100,257.33; NADH port 100,122.67; DNA reagent port 160,171.33; KOH port 99.33,174; basal media
+- Locations (table X,Y in mm): tray loading 102.67,2.67; tray sterilization 213.33,13.33; waste left 0 and waste right the
+  Table X travel, both halfway along the Table Y travel; DNA sensor 160,256.67; NADH sensor 100,257.33; NADH port 100,122.67; DNA reagent port 160,171.33; KOH port 99.33,174; basal media
   port 160,124; aspiration needle 130,72.67; biopsy loading 129.67,102.67.
 - To bring every well of two trays to an item, the item's location must be at least 150.48 along X (the last column of
   the second tray) and at least 99 along Y (the top row). The DNA reagent port, the basal media port and the DNA sensor
