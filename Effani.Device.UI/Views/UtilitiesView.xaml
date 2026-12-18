@@ -524,8 +524,16 @@
 										</MultiBinding>
 									</dx:SimpleButton.Background>
 								</dx:SimpleButton>
-								<dx:SimpleButton CornerRadius="3" Padding="16,12,16,12" Margin="4" Command="{Binding AlignForWasteCommand}" Content="Align For Waste" ToolTipService.ShowOnDisabled="True"
-										ToolTip="Moves the table: available once Table X and Y are homed.">
+								<dx:SimpleButton CornerRadius="3" Padding="16,12,16,12" Margin="4" Command="{Binding AlignForWasteCommand}" CommandParameter="{x:Static control:WasteSide.Left}" Content="Align For Waste Left" ToolTipService.ShowOnDisabled="True"
+										ToolTip="Moves the table to the Waste Left location, where the pumps set to Left are primed: available once Table X and Y are homed.">
+									<dx:SimpleButton.IsEnabled>
+										<MultiBinding Converter="{StaticResource AxisHomedConverter}" ConverterParameter="table">
+											<Binding Path="Homed" />
+										</MultiBinding>
+									</dx:SimpleButton.IsEnabled>
+								</dx:SimpleButton>
+								<dx:SimpleButton CornerRadius="3" Padding="16,12,16,12" Margin="4" Command="{Binding AlignForWasteCommand}" CommandParameter="{x:Static control:WasteSide.Right}" Content="Align For Waste Right" ToolTipService.ShowOnDisabled="True"
+										ToolTip="Moves the table to the Waste Right location, where the pumps set to Right are primed: available once Table X and Y are homed.">
 									<dx:SimpleButton.IsEnabled>
 										<MultiBinding Converter="{StaticResource AxisHomedConverter}" ConverterParameter="table">
 											<Binding Path="Homed" />
@@ -549,9 +557,9 @@
 									</dx:SimpleButton.IsEnabled>
 								</dx:SimpleButton>
                                 <dx:SimpleButton CornerRadius="3" Padding="16,12,16,12" Margin="4" Command="{Binding PrimeFluidCommand}" Content="Prime Fluid" ToolTipService.ShowOnDisabled="True"
-                                		ToolTip="Moves the four pumps: available once they are all homed.">
+                                		ToolTip="Moves the table to each pump's waste location and primes the four pumps: available once the table and the pumps are all homed.">
                                 	<dx:SimpleButton.IsEnabled>
-                                		<MultiBinding Converter="{StaticResource AxisHomedConverter}" ConverterParameter="DnaReagent,Koh,Nadh,Basal">
+                                		<MultiBinding Converter="{StaticResource AxisHomedConverter}" ConverterParameter="TableX,TableY,DnaReagent,Koh,Nadh,Basal">
                                 			<Binding Path="Homed" />
                                 		</MultiBinding>
                                 	</dx:SimpleButton.IsEnabled>

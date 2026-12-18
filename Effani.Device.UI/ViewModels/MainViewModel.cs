@@ -243,8 +243,7 @@ namespace Effani.Device.UI
             if (!Assay.IsPrimedBasal)
             {
                 var job = new Job("Priming basal media.");
-                job.Commands.Add(new AlignTableForWaste(_device));
-                job.Commands.Add(new EmitFluid(Axis.Basal, _config.Settings.SecondaryBasalFluidPrimingVolume, _device));
+                job.Commands.AddRange(PrimingCommands.Prime(_device, (Axis.Basal, _config.Settings.SecondaryBasalFluidPrimingVolume)));
                 Assay.IsPrimedBasal = true;
                 _processEngine.QueuePriorityJob(job);
             }

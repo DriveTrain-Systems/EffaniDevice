@@ -89,9 +89,9 @@ namespace Effani.Device.DataCollection
 				{
 					IsPrimedStandards = true;
 					var primeJob = new Job($"Priming DNA reagent ({Settings.SecondaryDnaFluidPrimingVolume}µg) and NADH ({Settings.SecondaryNadhFluidPrimingVolume}µg).");
-					primeJob.Commands.Add(new AlignTableForWaste(Device));
-					primeJob.Commands.Add(new EmitFluid(Axis.DnaReagent, Settings.SecondaryDnaFluidPrimingVolume, Device));
-					primeJob.Commands.Add(new EmitFluid(Axis.Nadh, Settings.SecondaryNadhFluidPrimingVolume, Device));
+					primeJob.Commands.AddRange(PrimingCommands.Prime(Device,
+						(Axis.DnaReagent, Settings.SecondaryDnaFluidPrimingVolume),
+						(Axis.Nadh, Settings.SecondaryNadhFluidPrimingVolume)));
 					Engine.QueueJob(primeJob);
 				}
 				var job = new Job($"Dispensing DNA reagent ({Settings.DnaVolume}µg) and NADH/Basal ({Settings.NadhVolume}µg/{Settings.BasalVolume}µg) for standards establishment.");
@@ -180,8 +180,7 @@ namespace Effani.Device.DataCollection
 				if (!IsPrimedNadh)
 				{
 					var primingJob = new Job($"Re-priming NADH ({Settings.SecondaryNadhFluidPrimingVolume}µg).");
-					primingJob.Commands.Add(new AlignTableForWaste(Device));
-					primingJob.Commands.Add(new EmitFluid(Axis.Nadh, Settings.SecondaryNadhFluidPrimingVolume, Device));
+					primingJob.Commands.AddRange(PrimingCommands.Prime(Device, (Axis.Nadh, Settings.SecondaryNadhFluidPrimingVolume)));
 					IsPrimedNadh = true;
 					Engine.QueueJob(primingJob);
 				}
@@ -274,8 +273,7 @@ namespace Effani.Device.DataCollection
 				if (!IsPrimedDnaReagent)
 				{
 					var primeJob = new Job($"Re-priming DNA reagent ({Settings.SecondaryDnaFluidPrimingVolume}µg).");
-					primeJob.Commands.Add(new AlignTableForWaste(Device));
-					primeJob.Commands.Add(new EmitFluid(Axis.DnaReagent, Settings.SecondaryDnaFluidPrimingVolume, Device));
+					primeJob.Commands.AddRange(PrimingCommands.Prime(Device, (Axis.DnaReagent, Settings.SecondaryDnaFluidPrimingVolume)));
 					IsPrimedDnaReagent = true;
 					Engine.QueueJob(primeJob);
 				}
@@ -344,8 +342,7 @@ namespace Effani.Device.DataCollection
 						if (!IsPrimedKoh)
 						{
 							var primeJob = new Job($"Priming KOH ({Settings.KohVolume}µg).");
-							primeJob.Commands.Add(new AlignTableForWaste(Device));
-							primeJob.Commands.Add(new EmitFluid(Axis.Koh, Settings.SecondaryKohFluidPrimingVolume, Device));
+							primeJob.Commands.AddRange(PrimingCommands.Prime(Device, (Axis.Koh, Settings.SecondaryKohFluidPrimingVolume)));
 							IsPrimedKoh = true;
 							Engine.QueueJob(primeJob);
 						}

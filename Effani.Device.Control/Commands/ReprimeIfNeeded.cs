@@ -30,7 +30,7 @@ namespace Effani.Device.Control
             int primingVolume = GetPrimingVolume();
 
             _description = $"Re-priming {Axis} pump ({primingVolume}µg) after a {idleSec} sec idle period.";
-            (Device as EffaniDeviceControl).TableGoTo(device.Configuration.Settings.WasteLocation);
+            device.TableGoTo(device.Configuration.Settings.GetWasteLocation(Axis));
             device.EmitFluid(axisSpec, primingVolume);
             stopwatch.Reset();
             stopwatch.Start();

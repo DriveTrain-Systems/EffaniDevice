@@ -22,6 +22,28 @@ namespace Drivetrain.Robotics.Control
         }
         #endregion
 
+        #region Methods
+        /// <summary>
+        /// The default waste location for a side: the table all the way to that end of its X travel (left at X 0, right at the
+        /// Table X Travel Length) and halfway along its Y travel.
+        /// </summary>
+        public Coordinate DefaultWasteLocation(WasteSide side) =>
+            new(side == WasteSide.Left ? 0 : TableXTravelLength, TableYTravelLength / 2m);
+        /// <summary>The waste side set for a fluid pump.</summary>
+        public WasteSide GetWasteSide(Axis pump) => pump switch
+        {
+            Axis.DnaReagent => DnaReagentWasteSide,
+            Axis.Koh => KohWasteSide,
+            Axis.Nadh => NadhWasteSide,
+            Axis.Basal => BasalWasteSide,
+            _ => throw new ArgumentOutOfRangeException(nameof(pump), pump, "Only the fluid pumps have a waste location."),
+        };
+        /// <summary>The location the table goes to before a fluid pump is primed, so that the fluid does not land on it.</summary>
+        public Coordinate GetWasteLocation(Axis pump) => GetWasteLocation(GetWasteSide(pump));
+        /// <summary>The waste location for a side.</summary>
+        public Coordinate GetWasteLocation(WasteSide side) => side == WasteSide.Left ? WasteLeftLocation : WasteRightLocation;
+        #endregion
+
         #region Properties
         public decimal AspirateActuatorStartPosition
         {
@@ -2765,18 +2787,153 @@ namespace Drivetrain.Robotics.Control
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(VerticalWellCount)));
             }
         }
-        public Coordinate WasteLocation
+        /// <summary>Where the table goes so that a pump set to <see cref="WasteSide.Left"/> can be primed without the fluid landing on it.</summary>
+        public Coordinate WasteLeftLocation
         {
             get
             {
-                return _wasteLocation;
+                // Settings saved before there were two waste locations do not have this one: it starts at its default, worked out
+                // from the table travel the settings have once they are loaded.
+                return _wasteLeftLocation ??= DefaultWasteLocation(WasteSide.Left);
             }
             set
             {
-                if (_wasteLocation == value)
+                if (_wasteLeftLocation == value)
                     return;
-                _wasteLocation = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(WasteLocation)));
+                _wasteLeftLocation = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(WasteLeftLocation)));
+            }
+        }
+        [JsonIgnore]
+        [NotMapped]
+        public decimal WasteLeftLocationX
+        {
+            get => WasteLeftLocation.X;
+            set
+            {
+                if (WasteLeftLocation.X == value)
+                    return;
+                WasteLeftLocation.X = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(WasteLeftLocationX)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(WasteLeftLocation)));
+            }
+        }
+        [JsonIgnore]
+        [NotMapped]
+        public decimal WasteLeftLocationY
+        {
+            get => WasteLeftLocation.Y;
+            set
+            {
+                if (WasteLeftLocation.Y == value)
+                    return;
+                WasteLeftLocation.Y = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(WasteLeftLocationY)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(WasteLeftLocation)));
+            }
+        }
+        /// <summary>Where the table goes so that a pump set to <see cref="WasteSide.Right"/> can be primed without the fluid landing on it.</summary>
+        public Coordinate WasteRightLocation
+        {
+            get
+            {
+                // as for WasteLeftLocation
+                return _wasteRightLocation ??= DefaultWasteLocation(WasteSide.Right);
+            }
+            set
+            {
+                if (_wasteRightLocation == value)
+                    return;
+                _wasteRightLocation = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(WasteRightLocation)));
+            }
+        }
+        [JsonIgnore]
+        [NotMapped]
+        public decimal WasteRightLocationX
+        {
+            get => WasteRightLocation.X;
+            set
+            {
+                if (WasteRightLocation.X == value)
+                    return;
+                WasteRightLocation.X = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(WasteRightLocationX)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(WasteRightLocation)));
+            }
+        }
+        [JsonIgnore]
+        [NotMapped]
+        public decimal WasteRightLocationY
+        {
+            get => WasteRightLocation.Y;
+            set
+            {
+                if (WasteRightLocation.Y == value)
+                    return;
+                WasteRightLocation.Y = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(WasteRightLocationY)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(WasteRightLocation)));
+            }
+        }
+        /// <summary>Which waste location the table goes to before the DNA reagent pump is primed.</summary>
+        public WasteSide DnaReagentWasteSide
+        {
+            get
+            {
+                return _dnaReagentWasteSide;
+            }
+            set
+            {
+                if (_dnaReagentWasteSide == value)
+                    return;
+                _dnaReagentWasteSide = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DnaReagentWasteSide)));
+            }
+        }
+        /// <summary>Which waste location the table goes to before the KOH pump is primed.</summary>
+        public WasteSide KohWasteSide
+        {
+            get
+            {
+                return _kohWasteSide;
+            }
+            set
+            {
+                if (_kohWasteSide == value)
+                    return;
+                _kohWasteSide = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(KohWasteSide)));
+            }
+        }
+        /// <summary>Which waste location the table goes to before the NADH pump is primed.</summary>
+        public WasteSide NadhWasteSide
+        {
+            get
+            {
+                return _nadhWasteSide;
+            }
+            set
+            {
+                if (_nadhWasteSide == value)
+                    return;
+                _nadhWasteSide = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(NadhWasteSide)));
+            }
+        }
+        /// <summary>Which waste location the table goes to before the basal media pump is primed.</summary>
+        public WasteSide BasalWasteSide
+        {
+            get
+            {
+                return _basalWasteSide;
+            }
+            set
+            {
+                if (_basalWasteSide == value)
+                    return;
+                _basalWasteSide = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(BasalWasteSide)));
             }
         }
         public decimal WellDepth
@@ -3553,7 +3710,12 @@ namespace Drivetrain.Robotics.Control
         decimal _trayTemperature = 38.777778m;
         int _verticalTrayCount = 1;
         int _verticalWellCount = 12;
-        Coordinate _wasteLocation = new(0, 0);
+        Coordinate? _wasteLeftLocation;
+        Coordinate? _wasteRightLocation;
+        WasteSide _dnaReagentWasteSide = WasteSide.Right;
+        WasteSide _kohWasteSide = WasteSide.Left;
+        WasteSide _nadhWasteSide = WasteSide.Left;
+        WasteSide _basalWasteSide = WasteSide.Right;
         decimal _wellDepth = 12m;
         Coordinate _wellOffset = new(9, 9);
         decimal _wellWidth = 6.67m;
